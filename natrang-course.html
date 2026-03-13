@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>트립스토어 여행 블로그 - 나트랑 갈만한 곳 추천 코스</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #D7D9DE;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background: #fff;
+      color: #222427;
+      max-width: 768px;
+      margin: 0 auto;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.2px;
+    }
+
+    /* App Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      height: 60px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .app-header .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-header .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: #E8342E;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .app-header .logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .app-header .header-icons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .app-header .header-icons svg {
+      width: 24px;
+      height: 24px;
+      color: #222;
+    }
+
+    /* Tab Navigation */
+    .tab-nav {
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      height: 42px;
+      gap: 20px;
+      border-bottom: 1px solid #eee;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-nav::-webkit-scrollbar { display: none; }
+
+    .tab-nav .tab-item {
+      font-size: 14px;
+      color: #999;
+      padding: 10px 0;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .tab-nav .tab-item.active {
+      color: #222;
+      font-weight: 700;
+    }
+
+    .tab-nav .tab-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #222;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      padding: 20px 20px 16px;
+      gap: 6px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .breadcrumb .chevron {
+      font-size: 10px;
+      color: #ccc;
+    }
+
+    .breadcrumb span:last-child {
+      color: #666;
+    }
+
+    /* Article Header */
+    .article-header {
+      padding: 0 20px 24px;
+    }
+
+    .article-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #222;
+      margin-bottom: 16px;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .article-meta .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .article-meta .meta-left .divider {
+      width: 1px;
+      height: 12px;
+      background: #ddd;
+    }
+
+    .article-meta .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .article-meta .meta-right svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Divider Line */
+    .divider-line {
+      height: 1px;
+      background: #eee;
+      margin: 0 20px;
+    }
+
+    .divider-thick {
+      height: 8px;
+      background: #f5f5f5;
+    }
+
+    /* Article Content */
+    .article-content {
+      padding: 32px 20px;
+    }
+
+    .article-content .section {
+      margin-bottom: 48px;
+    }
+
+    .article-content .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 27px;
+      color: #222427;
+      margin-bottom: 12px;
+      letter-spacing: -0.2px;
+    }
+
+    .section p {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 26px;
+      color: #222427;
+      margin-bottom: 12px;
+      letter-spacing: -0.2px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section .content-image {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 335 / 180;
+      border-radius: 0;
+      margin: 12px 0;
+      display: block;
+      object-fit: cover;
+    }
+
+    .section .image-credit {
+      font-size: 11px;
+      color: #bbb;
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+
+    .section ul {
+      padding-left: 8px;
+      margin: 8px 0 12px;
+      list-style: none;
+    }
+
+    .section ul li {
+      font-size: 16px;
+      line-height: 26px;
+      color: #222427;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .section ul li::before {
+      content: '\00B7';
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .section .image-with-caption {
+      margin: 12px 0;
+    }
+
+    .section .image-with-caption .content-image {
+      margin-bottom: 4px;
+    }
+
+    .section .image-caption {
+      font-size: 12px;
+      color: #999;
+      line-height: 1.5;
+    }
+
+    /* Banner CTA */
+    .banner-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #FF6B9D 0%, #FF4081 100%);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .banner-cta .banner-text {
+      flex: 1;
+    }
+
+    .banner-cta .banner-text .banner-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .banner-cta .banner-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #fff;
+      background: rgba(255,255,255,0.25);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-weight: 600;
+    }
+
+    .banner-cta .banner-image {
+      width: 100px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+
+    .banner-cta .banner-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Bottom CTA */
+    .bottom-ai-cta {
+      margin: 8px 20px 12px;
+      border-radius: 12px;
+      border: 1px solid #e6e6e6;
+      background: #f8fafc;
+      padding: 14px;
+    }
+
+    .bottom-ai-cta-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      color: #222427;
+      margin-bottom: 4px;
+    }
+
+    .bottom-ai-cta-desc {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 19px;
+      color: #5e6168;
+      margin-bottom: 10px;
+    }
+
+    .bottom-ai-cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bottom-ai-cta-main {
+      width: 100%;
+      border: 1px solid #222427;
+      background: #222427;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .bottom-ai-cta-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    .bottom-ai-cta-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bottom-ai-cta-chip {
+      border: 1px solid #e6e6e6;
+      background: #fff;
+      border-radius: 999px;
+      color: #222427;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+      padding: 6px 10px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .bottom-cta {
+      padding: 0 20px 16px;
+    }
+
+    .cta-button-primary {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: #E8342E;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .cta-button-outline {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: #fff;
+      color: #222;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .cta-button-share {
+      display: flex;
+      width: 100%;
+      padding: 16px;
+      background: #fff;
+      color: #222;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 24px 20px 0;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border: 1px solid #eee;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #666;
+      background: #fff;
+    }
+
+    /* Recommend Section */
+    .recommend-section {
+      padding: 32px 20px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 16px;
+    }
+
+    .section-title .emoji {
+      font-size: 18px;
+    }
+
+    /* Horizontal Card Scroll */
+    .card-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin: 0 -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card-scroll::-webkit-scrollbar { display: none; }
+
+    .product-card {
+      flex-shrink: 0;
+      width: 188px;
+      cursor: pointer;
+    }
+
+    .product-card .card-image {
+      width: 188px;
+      height: 140px;
+      border-radius: 0;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .product-card .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-card .card-tags {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: #999;
+    }
+
+    .product-card .card-tags span {
+      background: #f5f5f5;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .product-card .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #222;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-card .card-price-origin {
+      font-size: 12px;
+      color: #bbb;
+      text-decoration: line-through;
+      margin-bottom: 2px;
+    }
+
+    .product-card .card-price {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .product-card .card-price .label {
+      color: #E8342E;
+      margin-right: 4px;
+    }
+
+    .product-card .card-price .amount {
+      color: #222;
+    }
+
+    /* Article List */
+    .article-list-section {
+      padding: 32px 20px;
+    }
+
+    .article-list-item {
+      padding: 16px 0;
+    }
+
+    .article-list-item:first-child {
+      padding-top: 0;
+    }
+
+    .article-list-item .list-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .article-list-item .list-meta {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .article-list-divider {
+      height: 1px;
+      background: #f0f0f0;
+      margin: 0;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 28px 20px 0;
+      background: #f9f9f9;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .footer-logo .logo-icon {
+      width: 28px;
+      height: 28px;
+      background: #ccc;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .footer-menu {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    .footer-menu a {
+      color: #999;
+      text-decoration: none;
+    }
+
+    .footer-menu a.bold {
+      font-weight: 700;
+      color: #666;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: #e5e5e5;
+      margin-bottom: 20px;
+    }
+
+    .footer-info {
+      font-size: 11px;
+      color: #bbb;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .footer-notice {
+      font-size: 11px;
+      color: #bbb;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .footer-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .footer-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      color: #666;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .footer-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-spacing {
+      height: 126px;
+    }
+
+    /* Tab Bar */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 768px;
+      background: #fff;
+      border-top: 1px solid #eee;
+      z-index: 100;
+    }
+
+    .tab-bar-inner {
+      display: flex;
+      height: 55px;
+    }
+
+    .tab-bar-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #bbb;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tab-bar-item.active {
+      color: #222;
+    }
+
+    .tab-bar-item svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .tab-bar-item span {
+      font-size: 10px;
+    }
+
+    .safe-area {
+      height: 0;
+    }
+
+    /* Floating Buttons */
+    .floating-buttons {
+      position: fixed;
+      bottom: 100px;
+      right: calc(50% - min(768px, 100vw)/2 + 20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 90;
+      overflow: visible;
+    }
+
+    .floating-btn-scroll {
+      width: 42px;
+      height: 42px;
+      border-radius: 100px;
+      background: #fff;
+      border: 1px solid #ebebeb;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 3px 10px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .floating-btn-scroll svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .floating-btn-ai {
+      position: relative;
+      cursor: pointer;
+      overflow: visible;
+      border: 0;
+      background: none;
+      padding: 0;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .floating-btn-ai .ai-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .floating-btn-ai .ai-circle img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .floating-btn-ai .ai-badge {
+      position: absolute;
+      top: -3px;
+      right: -5px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: linear-gradient(143deg, #D25CE0 5%, #2C44F8 88%);
+      border: 1.5px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+
+    .floating-btn-ai .ai-tooltip {
+      position: absolute;
+      right: 45px;
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+
+    .floating-btn-ai .ai-tooltip-box {
+      background: #694BFF;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 16px;
+      letter-spacing: -0.2px;
+      padding: 11px 17px;
+      border-radius: 100px;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: width 0.25s ease-in-out;
+    }
+
+    .floating-btn-ai .ai-tooltip-text {
+      display: block;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .floating-btn-ai .ai-tooltip-arrow {
+      width: 0;
+      height: 0;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 6px solid #694BFF;
+      flex-shrink: 0;
+      margin-left: -1px;
+    }
+
+    /* AI Modal Overlay */
+    .ai-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .ai-modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .ai-modal {
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      width: 100%;
+      max-width: 768px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .ai-modal-overlay.active .ai-modal {
+      transform: translateY(0);
+    }
+
+    .ai-modal-handle {
+      display: flex;
+      justify-content: center;
+      padding: 12px 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      border: 0;
+      background: transparent;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .ai-modal-handle-bar {
+      width: 48px;
+      height: 4px;
+      border-radius: 2.5px;
+      background: rgba(5,5,5,0.2);
+    }
+
+    .ai-modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 20px 20px;
+    }
+
+    .ai-modal-callout {
+      background: #F3F3F3;
+      border-radius: 4px;
+      padding: 14px 16px 16px;
+      margin-bottom: 32px;
+    }
+
+    .ai-modal-callout .callout-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #694BFF;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: -0.2px;
+      padding: 3px 6px;
+      border-radius: 2px;
+      margin-bottom: 6px;
+    }
+
+    .ai-modal-callout .callout-text {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+      color: #71747D;
+      letter-spacing: -0.2px;
+    }
+
+    .ai-modal-message {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .ai-modal-message .msg-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ai-modal-message .msg-icon img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .ai-modal-message .msg-content {
+      flex: 1;
+    }
+
+    .ai-modal-message .msg-text {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 24px;
+      color: #222427;
+      letter-spacing: -0.2px;
+      margin-bottom: 12px;
+    }
+
+    .ai-modal-message .msg-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ai-modal-message .msg-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 19px;
+      border: 1px solid #E6E6E6;
+      border-radius: 22px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      color: #222427;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .ai-chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-top: 32px;
+    }
+
+    .my-message {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+    }
+
+    .my-message-bubble {
+      max-width: 280px;
+      background: #f3f3f3;
+      border: 1px solid #f3f3f3;
+      border-radius: 22px;
+      padding: 12px 19px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      color: #222427;
+      letter-spacing: -0.2px;
+      text-align: right;
+    }
+
+    .ai-answer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .ai-answer-text {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 24px;
+      color: #222427;
+      letter-spacing: -0.2px;
+    }
+
+    .ai-answer-list {
+      margin: 0;
+      padding-left: 16px;
+      list-style: disc;
+      color: #222427;
+    }
+
+    .ai-answer-list li {
+      font-size: 15px;
+      line-height: 24px;
+      letter-spacing: -0.2px;
+    }
+
+    .ai-answer-cards {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 220px;
+      gap: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 0;
+      padding-bottom: 6px;
+      padding-right: 20px;
+      margin-right: -20px;
+    }
+
+    .ai-answer-cards::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ai-answer-card {
+      width: 220px;
+      flex-shrink: 0;
+      border: 1px solid #e6e6e6;
+      border-radius: 5px;
+      background: #fff;
+      padding: 16px;
+      scroll-snap-align: start;
+    }
+
+    .ai-answer-card .thumb {
+      position: relative;
+      width: 188px;
+      height: 112px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .ai-answer-card img {
+      width: 188px;
+      height: 112px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ai-answer-card .pick {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(0, 0, 0, 0.18);
+      color: #fff;
+      font-size: 14px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-answer-card .meta {
+      font-size: 12px;
+      color: #71747d;
+      line-height: 16px;
+      margin-bottom: 6px;
+    }
+
+    .ai-answer-card .title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+      color: #222427;
+      letter-spacing: -0.2px;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ai-answer-card .price {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+      color: #222427;
+      margin-bottom: 10px;
+    }
+
+    .ai-answer-card .price .sale {
+      color: #e40707;
+      margin-right: 4px;
+    }
+
+    .ai-answer-card .go-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border: 1px solid #050505;
+      background: #050505;
+      color: #fff;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 16px;
+      padding: 4px 6px;
+    }
+
+    .ai-followup-title {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 24px;
+      color: #222427;
+      letter-spacing: -0.2px;
+      margin-top: 8px;
+    }
+
+    .ai-loading-text {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 24px;
+      color: #9b9fa8;
+      letter-spacing: -0.2px;
+    }
+
+    .inline-ai-card {
+      border: 1px solid #e6e6e6;
+      border-radius: 12px;
+      background: #fff;
+      padding: 16px;
+      margin: 4px 0 20px;
+    }
+
+    .inline-ai-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      color: #222427;
+      margin-bottom: 10px;
+    }
+
+    .inline-ai-questions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .inline-question-btn {
+      border: 1px solid #e6e6e6;
+      border-radius: 22px;
+      background: #fff;
+      color: #222427;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      padding: 11px 14px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .inline-ai-open-btn {
+      width: 100%;
+      border: 1px solid #222427;
+      border-radius: 8px;
+      background: #222427;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .ai-modal-input {
+      flex-shrink: 0;
+      padding: 12px 20px 20px;
+      background: #fff;
+    }
+
+    .ai-modal-input .input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid #F6404E;
+      border-radius: 3px;
+      padding: 0 16px;
+      height: 52px;
+      background: #fff;
+    }
+
+    .ai-modal-input .input-wrap input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+      color: #222427;
+      letter-spacing: -0.2px;
+      background: transparent;
+    }
+
+    .ai-modal-input .input-wrap input::placeholder {
+      color: #9B9FA8;
+      font-weight: 600;
+    }
+
+    .ai-modal-input .input-send {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #F3F3F3;
+      border: 1px solid #F3F3F3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-left: 10px;
+    }
+
+    .ai-modal-input .input-send svg {
+      width: 16px;
+      height: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="logo-area">
+      <div class="logo-icon">E</div>
+      <span class="logo-text">트립스토어 블로그</span>
+    </div>
+    <div class="header-icons">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16,6 12,2 8,6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="tab-nav">
+    <div class="tab-item active">전체</div>
+    <div class="tab-item">일본</div>
+    <div class="tab-item">동남아</div>
+    <div class="tab-item">대만/홍콩/중국</div>
+    <div class="tab-item">유럽</div>
+    <div class="tab-item">남미</div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <span>트립스토어</span>
+    <span class="chevron">›</span>
+    <span>블로그</span>
+    <span class="chevron">›</span>
+    <span>게시글</span>
+  </div>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <h1 class="article-title">나트랑 갈만한 곳 추천 코스 - 처음 가도 실패 없는 일정 가이드</h1>
+    <div class="article-meta">
+      <div class="meta-left">
+        <span>트립스토어 에디터팀</span>
+        <div class="divider"></div>
+        <span>2025.10.30</span>
+      </div>
+      <div class="meta-right">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        <span>소요시간 약 8분</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- Article Content -->
+  <div class="article-content">
+
+    <!-- Section 1: 나트랑 소개 -->
+    <div class="section">
+      <h2>나트랑, 왜 처음 해외여행지로 많이 선택할까?</h2>
+      <p>나트랑은 에메랄드빛 해변과 합리적인 물가, 이동이 편한 동선까지 갖춘 동남아 인기 여행지예요. 휴양과 관광을 한 번에 즐길 수 있어서 커플, 가족, 부모님 동반 여행 모두 만족도가 높은 편이에요.</p>
+      <img class="content-image" src="images/natrang-1.png" alt="나트랑 해변 전경">
+    </div>
+
+    <!-- Section 2: 추천 일정 -->
+    <div class="section">
+      <h2>처음 가면 좋은 나트랑 추천 코스</h2>
+      <p>대표 코스는 혼트레섬 빈원더스, 포나가르 사원, 롱선사, 담시장, 나트랑 야시장 순으로 묶어 이동하는 일정이에요. 낮에는 랜드마크와 문화 명소를 보고, 저녁에는 시내 야시장과 해변 산책으로 마무리하면 동선이 깔끔해요.</p>
+      <ul>
+        <li>오전: 혼트레섬 빈원더스 또는 해변 휴양</li>
+        <li>오후: 포나가르 사원, 롱선사, 시내 카페</li>
+        <li>저녁: 담시장 쇼핑, 나트랑 야시장, 해산물 식사</li>
+      </ul>
+      <img class="content-image" src="images/natrang-2.png" alt="나트랑 시내와 관광지 풍경">
+    </div>
+
+    <!-- Inline AI Card (B안) -->
+    <div class="inline-ai-card">
+      <div class="inline-ai-title">이 글에서 더 궁금한 점이 있으신가요?</div>
+      <div class="inline-ai-questions">
+        <button type="button" class="inline-question-btn">이 일정 빡빡하지 않나요?</button>
+        <button type="button" class="inline-question-btn">빈원더스 하루면 충분한가요?</button>
+        <button type="button" class="inline-question-btn">이 일정 포함된 패키지 상품 있나요?</button>
+      </div>
+      <button type="button" class="inline-ai-open-btn">AI에게 물어보기</button>
+    </div>
+
+    <!-- Section 3: 휴양 포인트 -->
+    <div class="section">
+      <h2>나트랑에서 꼭 챙기면 좋은 휴양 포인트</h2>
+      <p>나트랑은 리조트 퀄리티 대비 가격이 좋아서 숙소 만족도가 높아요. 오전엔 수영장과 비치에서 쉬고, 오후에 가벼운 관광을 넣는 방식이 체력 부담이 적어요. 머드 스파나 마사지 코스를 더하면 여행 피로를 줄일 수 있어요.</p>
+      <img class="content-image" src="images/natrang-3.png" alt="나트랑 리조트와 휴양 분위기">
+    </div>
+
+    <!-- Section 4: 먹거리 -->
+    <div class="section">
+      <h2>현지에서 인기 많은 먹거리와 야시장 동선</h2>
+      <p>나트랑에서는 분짜, 쌀국수, 반쎄오, 해산물 BBQ 같은 메뉴를 쉽게 찾을 수 있어요. 야시장 근처 맛집은 대기 시간이 생길 수 있으니, 저녁 피크 전에 방문하거나 예약 가능한 곳을 먼저 잡아두는 게 좋아요.</p>
+      <img class="content-image" src="images/natrang-4.png" alt="나트랑 야시장과 먹거리">
+      <div class="image-credit">이미지/콘텐츠 출처: 트립스토어 나트랑 갈만한 곳 추천 코스</div>
+    </div>
+
+    <!-- Section 5: 마무리 -->
+    <div class="section">
+      <h2>3박 5일 기준, 이렇게 계획하면 실패가 적어요</h2>
+      <p>1일차는 도착 후 시내 가볍게 둘러보기, 2일차는 핵심 관광지, 3일차는 리조트 휴양 + 야시장, 마지막 날은 기념품 쇼핑으로 구성하면 무리 없이 즐길 수 있어요. 항공편 시간에 따라 일정을 반나절 단위로 조정해보세요.</p>
+    </div>
+  </div>
+
+  <!-- Bottom AI CTA (C안) -->
+  <div class="bottom-ai-cta">
+    <div class="bottom-ai-cta-title">나트랑 여행 준비 중이신가요?</div>
+    <div class="bottom-ai-cta-desc">AI 도우미에게 나에게 맞는 상품을 추천받아보세요.</div>
+    <div class="bottom-ai-cta-actions">
+      <button type="button" class="bottom-ai-cta-main" data-question="내 예산에 맞는 나트랑 패키지 추천해 줘">내 예산에 맞는 나트랑 상품 추천받기 →</button>
+      <div class="bottom-ai-cta-chips">
+        <button type="button" class="bottom-ai-cta-chip" data-question="혼자 가기 좋은 나트랑 상품 있나요?">혼자 가기 좋은 상품</button>
+        <button type="button" class="bottom-ai-cta-chip" data-question="나트랑 출발일 언제언제 있어요?">출발일 확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom CTA Buttons -->
+  <div class="bottom-cta">
+    <button class="cta-button-primary">나트랑 여행 상품 상담받기</button>
+    <button class="cta-button-outline">트립스토어 상품 더 보러가기</button>
+    <button class="cta-button-share">
+      게시물 공유하기
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    </button>
+  </div>
+
+  <!-- Tags -->
+  <div class="tags">
+    <span class="tag">태그1</span>
+    <span class="tag">태그2</span>
+    <span class="tag">태그3</span>
+    <span class="tag">태그4</span>
+    <span class="tag">태그5</span>
+    <span class="tag">태그6</span>
+    <span class="tag">태그7</span>
+    <span class="tag">태그8</span>
+  </div>
+
+  <!-- Divider -->
+  <div style="padding: 32px 0;"><div class="divider-thick"></div></div>
+
+  <!-- Recommend Products -->
+  <div class="recommend-section">
+    <div class="section-title">
+      <span class="emoji">👆</span>
+      방금 본 콘텐츠의 연관상품
+    </div>
+    <div class="card-scroll">
+      <!-- Card 1 -->
+      <div class="product-card">
+        <div class="card-image">
+          <img src="images/card1.png" alt="마츠야마 패키지">
+        </div>
+        <div class="card-tags">
+          <span>패키지</span>
+          <span>3박 5일</span>
+          <span>대한항공</span>
+        </div>
+        <div class="card-title">마츠야마3일 #카츠아마호텔 #시내온천호텔+여행자보험</div>
+        <div class="card-price-origin">479,000원</div>
+        <div class="card-price">
+          <span class="label">특가</span>
+          <span class="amount">760,000원</span>
+          <span style="font-weight:400;color:#999;font-size:12px"> /인</span>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="product-card">
+        <div class="card-image">
+          <img src="images/card2.png" alt="카파도키아 패키지">
+        </div>
+        <div class="card-tags">
+          <span>패키지</span>
+          <span>3박 5일</span>
+          <span>대한항공</span>
+        </div>
+        <div class="card-title">마츠야마3일 #카츠아마호텔 내온천호텔+여행자보험</div>
+        <div class="card-price">
+          <span class="amount">760,000원</span>
+          <span style="font-weight:400;color:#999;font-size:12px"> /인</span>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="product-card">
+        <div class="card-image">
+          <img src="images/card3.png" alt="해변 리조트 패키지">
+        </div>
+        <div class="card-tags">
+          <span>패키지</span>
+          <span>3박 5일</span>
+          <span>대한항공</span>
+        </div>
+        <div class="card-title">마츠야마3일 #카츠아마호텔 #시내온천호텔+여행자보험</div>
+        <div class="card-price-origin">479,000원</div>
+        <div class="card-price">
+          <span class="label">특가</span>
+          <span class="amount">760,000원</span>
+          <span style="font-weight:400;color:#999;font-size:12px"> /인</span>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="product-card">
+        <div class="card-image">
+          <img src="images/card4.png" alt="열대 섬 패키지">
+        </div>
+        <div class="card-tags">
+          <span>패키지</span>
+          <span>3박 5일</span>
+          <span>대한항공</span>
+        </div>
+        <div class="card-title">마츠야마3일 #카츠아마호텔 내온천호텔+여행자보험</div>
+        <div class="card-price">
+          <span class="amount">760,000원</span>
+          <span style="font-weight:400;color:#999;font-size:12px"> /인</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="divider-thick"></div>
+
+  <!-- Recommended Articles -->
+  <div class="article-list-section">
+    <div class="section-title">
+      <span class="emoji">📄</span>
+      추천 콘텐츠
+    </div>
+
+    <div class="article-list-item">
+      <div class="list-title">겨울방학 가족 나트랑 PB패키지 – 혼져 해변 리조트 & 특식 포함</div>
+      <div class="list-meta">
+        <span>트립스토어 에디터팀</span>
+        <span>2025.10.31</span>
+      </div>
+    </div>
+    <div class="article-list-divider"></div>
+
+    <div class="article-list-item">
+      <div class="list-title">여름휴가 커플에게 매력적인 나트랑 올인클루시브 에어텔 베스트 5</div>
+      <div class="list-meta">
+        <span>트립스토어 에디터팀</span>
+        <span>2025.10.31</span>
+      </div>
+    </div>
+    <div class="article-list-divider"></div>
+
+    <div class="article-list-item">
+      <div class="list-title">2030이 사랑한 오사카 도심 쇼핑패키지</div>
+      <div class="list-meta">
+        <span>트립스토어 에디터팀</span>
+        <span>2025.10.31</span>
+      </div>
+    </div>
+    <div class="article-list-divider"></div>
+
+    <div class="article-list-item">
+      <div class="list-title">연말 커플 푸켓 럭셔리 올인클루시브 패키지 5성 리조트에서 보내는 휴양</div>
+      <div class="list-meta">
+        <span>트립스토어 에디터팀</span>
+        <span>2025.10.31</span>
+      </div>
+    </div>
+    <div class="article-list-divider"></div>
+
+    <div class="article-list-item">
+      <div class="list-title">겨울 후쿠오카 온천패키지</div>
+      <div class="list-meta">
+        <span>트립스토어 에디터팀</span>
+        <span>2025.10.31</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <div class="logo-icon">E</div>
+      <span style="font-size:16px;font-weight:700;color:#999;">트립스토어</span>
+    </div>
+    <div class="footer-menu">
+      <a href="#">여행 블로그</a>
+      <a href="#">문의하기</a>
+      <a href="#">이용약관</a>
+      <a href="#" class="bold">개인정보처리방침</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-info">
+      상호명 (주)엑스트라이버 | 대표 김수권 | 사업 번호 760-81-00630 | 통신판매업신고번호 2017-서울송파-1234호 | 관광사업자등록번호(일반여행업) 제 2017-000037호 | 주소 서울특별시 강남구 봉은사로 524, 인터컨티넨탈 서울 코엑스 B269호 (삼성동, 스파크플러스 코엑스점) | 대표번호 1644-0971 | 문의 support@tripstore.kr | 운영시간 평일 9:00-18:00 (공휴일 휴무)
+    </div>
+    <div class="footer-notice">
+      트립스토어는 통신판매중개자이며 통신판매의 당사자가 아닙니다. 따라서 트립스토어는 상품·거래정보 및 거래에 대하여 책임을 지지 않습니다.
+    </div>
+    <div class="footer-buttons">
+      <button class="footer-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83"/></svg>
+        App Store
+      </button>
+      <button class="footer-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.5,12.92 20.16,13.19L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+        Google Play
+      </button>
+    </div>
+    <div class="footer-spacing"></div>
+  </footer>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="tab-bar">
+    <div class="tab-bar-inner">
+      <a class="tab-bar-item" href="#">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10l10-7 10 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        <span>홈</span>
+      </a>
+      <a class="tab-bar-item" href="#">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>검색</span>
+      </a>
+      <a class="tab-bar-item" href="#">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="15" y="3" width="8" height="8" rx="1"/><rect x="3" y="15" width="8" height="8" rx="1"/><rect x="15" y="15" width="8" height="8" rx="1"/></svg>
+        <span>여행 비교</span>
+      </a>
+      <a class="tab-bar-item" href="#">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+        <span>이벤트·혜택</span>
+      </a>
+      <a class="tab-bar-item" href="#">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H10a4 4 0 00-4 4v2"/><circle cx="13" cy="7" r="4"/></svg>
+        <span>마이 페이지</span>
+      </a>
+    </div>
+    <div class="safe-area"></div>
+  </nav>
+
+  <!-- Floating Buttons -->
+  <div class="floating-buttons">
+    <!-- Scroll to top -->
+    <button type="button" class="floating-btn-scroll" id="scrollTopBtn" aria-label="맨 위로 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18,15 12,9 6,15"/></svg>
+    </button>
+    <!-- AI Button -->
+    <button type="button" class="floating-btn-ai" id="openAiModalBtn" aria-label="AI 도우미 열기">
+      <div class="ai-tooltip">
+        <div class="ai-tooltip-box">AI가 상품 분석을 완료했어요</div>
+        <div class="ai-tooltip-arrow"></div>
+      </div>
+      <div class="ai-circle">
+        <img src="images/ai_orb.png" alt="AI">
+      </div>
+      <div class="ai-badge">AI</div>
+    </button>
+  </div>
+
+  <!-- AI Modal -->
+  <div class="ai-modal-overlay" id="aiModal">
+    <div class="ai-modal">
+      <!-- Handle Bar -->
+      <button type="button" class="ai-modal-handle" id="closeAiModalBtn" aria-label="AI 도우미 닫기">
+        <div class="ai-modal-handle-bar"></div>
+      </button>
+
+      <!-- Body -->
+      <div class="ai-modal-body">
+        <!-- Callout -->
+        <div class="ai-modal-callout">
+          <div class="callout-badge">AI 도우미 - Beta</div>
+          <div class="callout-text">
+            이 상품에 대한 궁금증을 AI가 분석해 답해드려요. AI 도우미는 아직 학습 중인 베타 버전으로 답변에 부족한 부분이나 실제와 다른 내용이 포함되어 있을 수 있어요.<br>
+            AI 도우미는 하루 최대 50회까지 질문하실 수 있어요!
+          </div>
+        </div>
+
+        <div class="ai-modal-message">
+          <div class="msg-icon">
+            <img src="images/ai_dot.png" alt="AI">
+          </div>
+          <div class="msg-content">
+            <div class="msg-text">안녕하세요! 이 상품에 대해 무엇이든 물어보세요. 'AI 여행 도우미'가 분석하여 상세히 답변해 드려요 😊</div>
+            <div class="msg-buttons" id="initialQuestionButtons">
+              <button type="button" class="msg-btn" data-question-id="similar">이 상품과 비슷한 상품을 추천해줘</button>
+              <button type="button" class="msg-btn" data-question-id="breakfast">이 상품에 조식이 포함되는지 궁금해</button>
+              <button type="button" class="msg-btn" data-question-id="banahill">이 상품에 바나힐 테마파크 일정이 포함되어 있는지 궁금해</button>
+            </div>
+          </div>
+        </div>
+        <div id="aiChatStream" class="ai-chat-stream"></div>
+      </div>
+
+      <!-- Input -->
+      <div class="ai-modal-input">
+        <div class="input-wrap">
+          <input type="text" placeholder="무엇이든 물어보세요 (최대 150자)" maxlength="150">
+          <div class="input-send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#BEC1C8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18,15 12,9 6,15"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const aiModal = document.getElementById('aiModal');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    const openAiModalBtn = document.getElementById('openAiModalBtn');
+    const closeAiModalBtn = document.getElementById('closeAiModalBtn');
+    const aiInput = document.querySelector('.ai-modal-input input');
+    const inlineQuestionButtons = document.querySelectorAll('.inline-question-btn');
+    const inlineAiOpenButtons = document.querySelectorAll('.inline-ai-open-btn');
+    const bottomCtaMainButtons = document.querySelectorAll('.bottom-ai-cta-main');
+    const bottomCtaChips = document.querySelectorAll('.bottom-ai-cta-chip');
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function openAiModal() {
+      aiModal.classList.add('active');
+    }
+
+    openAiModalBtn.addEventListener('click', openAiModal);
+
+    closeAiModalBtn.addEventListener('click', () => {
+      aiModal.classList.remove('active');
+    });
+
+    aiModal.addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('active');
+      }
+    });
+
+    const aiModalBody = document.querySelector('.ai-modal-body');
+    const aiChatStream = document.getElementById('aiChatStream');
+    const initialQuestionButtons = document.getElementById('initialQuestionButtons');
+
+    const aiResponses = {
+      similar: {
+        question: '이 상품과 비슷한 상품을 추천해줘',
+        sections: [
+          { type: 'text', text: '이 상품과 비슷한 다른 상품들 중 가장 인기가 많은 상품들을 골랐어요.' },
+          {
+            type: 'cards',
+            cards: [
+              {
+                image: 'images/card1.png',
+                meta: '패키지 · 3박 5일 · 대한항공',
+                title: '#호이안 휴양여행 #빅토리아 호이안 리조트 5일',
+                price: '760,000원'
+              },
+              {
+                image: 'images/card2.png',
+                meta: '패키지 · 3박 5일 · 대한항공',
+                title: '#다낭오션뷰 #럭셔리리조트 3박5일',
+                price: '760,000원'
+              }
+            ]
+          },
+          { type: 'text', text: '혹시 더 궁금한 점이 있으신가요?' },
+          {
+            type: 'followups',
+            title: '💬 다른 질문도 AI에게 물어보세요.',
+            questions: [
+              '다른 날짜에 출발하는 같은 상품으로 추천해줘',
+              '5성급 호텔이 포함된 다른 상품을 추천해줘'
+            ]
+          }
+        ]
+      },
+      breakfast: {
+        question: '이 상품에 조식이 포함되는지 궁금해',
+        sections: [
+          { type: 'text', text: '이 상품에는 2일차와 3일차에 조식이 포함되어 있어요!' },
+          {
+            type: 'list',
+            items: [
+              '[2일차] 아침 - 호텔식, 점심 - 현지식, 저녁 - 특식 캔들라이트 디너',
+              '[3일차] 아침 - 호텔식, 점심 - 불포함, 저녁 - 삼겹살 정식'
+            ]
+          },
+          { type: 'text', text: '총 2일 동안 조식이 제공돼요. 두 일정 모두 호텔 조식으로 구성됩니다.' },
+          {
+            type: 'followups',
+            title: '💬 다른 질문도 AI에게 물어보세요.',
+            questions: [
+              '다른 날짜에 출발하는 같은 상품으로 추천해줘',
+              '5성급 호텔이 포함된 다른 상품을 추천해줘'
+            ]
+          }
+        ]
+      },
+      banahill: {
+        question: '이 상품에 바나힐 테마파크 일정이 포함되어 있는지 궁금해',
+        sections: [
+          { type: 'text', text: '네, 포함되어 있어요. 2일차에 바나힐 테마파크 일정이 포함되어 있습니다.' },
+          { type: 'text', text: '골든브릿지, 케이블카, 자유시간이 포함돼서 부모님과 함께 이동하기에 무리가 적은 코스예요.' },
+          {
+            type: 'followups',
+            title: '💬 다른 질문도 AI에게 물어보세요.',
+            questions: [
+              '이 상품에 바나힐 테마파크 일정이 있어?',
+              '5성급 호텔이 포함된 다른 상품을 추천해줘'
+            ]
+          }
+        ]
+      },
+      hotel5: {
+        question: '5성급 호텔이 포함된 다른 상품을 추천해줘',
+        sections: [
+          { type: 'text', text: '5성급 호텔이 포함된 인기 상품을 모아봤어요.' },
+          {
+            type: 'cards',
+            cards: [
+              {
+                image: 'images/card2.png',
+                meta: '패키지 · 3박 5일 · 대한항공',
+                title: '#다낭오션뷰 #5성급리조트 #올인클루시브 3박5일',
+                price: '760,000원'
+              },
+              {
+                image: 'images/card4.png',
+                meta: '패키지 · 3박 5일 · 대한항공',
+                title: '#호이안럭셔리 #5성급호텔 #가족여행 추천',
+                price: '820,000원'
+              }
+            ]
+          },
+          { type: 'text', text: '원하시면 출발일 기준으로 다시 좁혀서 추천해드릴게요.' }
+        ]
+      },
+      schedule_tight: {
+        question: '이 일정 빡빡하지 않나요?',
+        sections: [
+          { type: 'text', text: '나트랑 3박 4일 기준으로는 무리 없는 동선이에요. 이동 구간이 길지 않아서 체력 부담이 적습니다.' },
+          { type: 'text', text: 'Day2 빈원더스, Day3 휴양 중심으로 배치하면 아이/부모님 동반도 충분히 소화 가능해요.' },
+          {
+            type: 'followups',
+            title: '💬 이어서 궁금한 점을 물어보세요.',
+            questions: ['빈원더스 하루면 충분한가요?', '이 일정 포함된 패키지 상품 있나요?']
+          }
+        ]
+      },
+      vinwonders: {
+        question: '빈원더스 하루면 충분한가요?',
+        sections: [
+          { type: 'text', text: '네, 보통 하루(6~8시간)면 주요 어트랙션과 워터파크까지 충분히 즐길 수 있어요.' },
+          { type: 'text', text: '오전 오픈 직후 입장하고 인기 시설부터 먼저 타면 대기 시간을 크게 줄일 수 있습니다.' },
+          {
+            type: 'followups',
+            title: '💬 관련 질문도 확인해보세요.',
+            questions: ['이 일정 빡빡하지 않나요?', '이 일정 포함된 패키지 상품 있나요?']
+          }
+        ]
+      },
+      package_for_itinerary: {
+        question: '이 일정 포함된 패키지 상품 있나요?',
+        sections: [
+          { type: 'text', text: '네, 일정 유사도가 높은 나트랑 패키지를 추천해드릴게요.' },
+          {
+            type: 'cards',
+            cards: [
+              {
+                image: 'images/card1.png',
+                meta: '패키지 · 3박 5일 · 대한항공',
+                title: '#나트랑핵심코스 #빈원더스 포함 3박5일',
+                price: '699,000원'
+              },
+              {
+                image: 'images/card2.png',
+                meta: '패키지 · 3박 5일 · 대한항공',
+                title: '#시내+휴양 밸런스형 나트랑 3박5일',
+                price: '599,000원'
+              }
+            ]
+          }
+        ]
+      },
+      budget_package: {
+        question: '내 예산에 맞는 나트랑 패키지 추천해 줘',
+        sections: [
+          { type: 'text', text: '예산대별로 많이 선택하는 나트랑 상품을 정리해드릴게요.' },
+          {
+            type: 'cards',
+            cards: [
+              {
+                image: 'images/card2.png',
+                meta: '패키지 · 3박 5일 · 대한항공',
+                title: '#합리적예산 #나트랑 3박5일',
+                price: '599,000원'
+              },
+              {
+                image: 'images/card4.png',
+                meta: '패키지 · 3박 5일 · 대한항공',
+                title: '#프리미엄 #5성급 나트랑 3박5일',
+                price: '899,000원'
+              }
+            ]
+          },
+          {
+            type: 'followups',
+            title: '💬 더 정확한 추천을 위해 물어보세요.',
+            questions: ['혼자 가기 좋은 나트랑 상품 있나요?', '나트랑 출발일 언제언제 있어요?']
+          }
+        ]
+      },
+      solo_natrang: {
+        question: '혼자 가기 좋은 나트랑 상품 있나요?',
+        sections: [
+          { type: 'text', text: '네, 자유 일정 비중이 높은 상품과 공항 이동 포함 상품이 1인 여행에 잘 맞아요.' },
+          { type: 'text', text: '특히 시내 접근성 좋은 숙소를 고르면 저녁 일정까지 편하게 이동할 수 있어요.' }
+        ]
+      },
+      natrang_departure_dates: {
+        question: '나트랑 출발일 언제언제 있어요?',
+        sections: [
+          { type: 'text', text: '나트랑 패키지는 보통 주 2~4회 출발 편성이 많아요. 성수기에는 추가 편성이 열리기도 합니다.' },
+          { type: 'text', text: '원하시는 월/요일을 알려주시면 해당 조건에 맞춰 가능한 상품만 추려드릴게요.' }
+        ]
+      }
+    };
+
+    function createUserBubble(text) {
+      const wrap = document.createElement('div');
+      wrap.className = 'my-message';
+      const bubble = document.createElement('div');
+      bubble.className = 'my-message-bubble';
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+      return wrap;
+    }
+
+    function createAiMessageShell() {
+      const wrap = document.createElement('div');
+      wrap.className = 'ai-modal-message';
+
+      const iconWrap = document.createElement('div');
+      iconWrap.className = 'msg-icon';
+      const icon = document.createElement('img');
+      icon.src = 'images/ai_dot.png';
+      icon.alt = 'AI';
+      iconWrap.appendChild(icon);
+
+      const content = document.createElement('div');
+      content.className = 'msg-content ai-answer';
+
+      wrap.appendChild(iconWrap);
+      wrap.appendChild(content);
+      return { wrap, content };
+    }
+
+    function createCardList(cards) {
+      const list = document.createElement('div');
+      list.className = 'ai-answer-cards';
+      cards.forEach((card) => {
+        const cardEl = document.createElement('div');
+        cardEl.className = 'ai-answer-card';
+        cardEl.innerHTML = `
+          <div class="thumb">
+            <img src="${card.image}" alt="${card.title}">
+            <div class="pick">♡</div>
+          </div>
+          <div class="meta">${card.meta}</div>
+          <div class="title">${card.title}</div>
+          <div class="price"><span class="sale">특가</span>${card.price}</div>
+          <button type="button" class="go-btn">바로 보러가기</button>
+        `;
+        list.appendChild(cardEl);
+      });
+      return list;
+    }
+
+    function createFollowupButtons(title, questions) {
+      const fragment = document.createDocumentFragment();
+      const heading = document.createElement('div');
+      heading.className = 'ai-followup-title';
+      heading.textContent = title;
+      fragment.appendChild(heading);
+
+      const group = document.createElement('div');
+      group.className = 'msg-buttons';
+      questions.forEach((q) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'msg-btn';
+        btn.textContent = q;
+        btn.addEventListener('click', () => {
+          const matchedKey = resolveQuestionKey(q);
+          if (matchedKey) {
+            runQuestionFlow(matchedKey);
+            return;
+          }
+          runAdHocFlow(q);
+        });
+        group.appendChild(btn);
+      });
+      fragment.appendChild(group);
+      return fragment;
+    }
+
+    function resolveQuestionKey(text) {
+      if (!text) return null;
+      if (text.includes('비슷한 상품')) return 'similar';
+      if (text.includes('조식')) return 'breakfast';
+      if (text.includes('바나힐')) return 'banahill';
+      if (text.includes('5성급 호텔')) return 'hotel5';
+      if (text.includes('빡빡')) return 'schedule_tight';
+      if (text.includes('빈원더스')) return 'vinwonders';
+      if (text.includes('일정') && text.includes('패키지')) return 'package_for_itinerary';
+      if (text.includes('예산') && text.includes('나트랑')) return 'budget_package';
+      if (text.includes('혼자') && text.includes('나트랑')) return 'solo_natrang';
+      if (text.includes('출발일') && text.includes('나트랑')) return 'natrang_departure_dates';
+      if (text.includes('상품') && text.includes('추천')) return 'similar';
+      return null;
+    }
+
+    function scrollChatToBottom() {
+      aiModalBody.scrollTo({ top: aiModalBody.scrollHeight, behavior: 'smooth' });
+    }
+
+    function appendSection(contentEl, section) {
+      if (section.type === 'text') {
+        const p = document.createElement('p');
+        p.className = 'ai-answer-text';
+        p.textContent = section.text;
+        contentEl.appendChild(p);
+      }
+      if (section.type === 'list') {
+        const ul = document.createElement('ul');
+        ul.className = 'ai-answer-list';
+        section.items.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+        contentEl.appendChild(ul);
+      }
+      if (section.type === 'cards') {
+        contentEl.appendChild(createCardList(section.cards));
+      }
+      if (section.type === 'followups') {
+        contentEl.appendChild(createFollowupButtons(section.title, section.questions));
+      }
+    }
+
+    async function runQuestionFlow(key) {
+      const response = aiResponses[key];
+      if (!response) return;
+
+      aiChatStream.appendChild(createUserBubble(response.question));
+
+      const { wrap, content } = createAiMessageShell();
+      const loading = document.createElement('p');
+      loading.className = 'ai-loading-text';
+      loading.textContent = '답변을 생각 중이에요...';
+      content.appendChild(loading);
+      aiChatStream.appendChild(wrap);
+      scrollChatToBottom();
+
+      await new Promise((resolve) => setTimeout(resolve, 550));
+      content.innerHTML = '';
+
+      for (const section of response.sections) {
+        appendSection(content, section);
+        scrollChatToBottom();
+        await new Promise((resolve) => setTimeout(resolve, 260));
+      }
+    }
+
+    async function runAdHocFlow(questionText) {
+      aiChatStream.appendChild(createUserBubble(questionText));
+      const { wrap, content } = createAiMessageShell();
+      aiChatStream.appendChild(wrap);
+      const answer = document.createElement('p');
+      answer.className = 'ai-answer-text';
+      answer.textContent = '좋은 질문이에요. 이 질문은 상담사 연결 시 더 정확한 답변을 받을 수 있어요.';
+      content.appendChild(answer);
+      scrollChatToBottom();
+    }
+
+    initialQuestionButtons.querySelectorAll('.msg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        runQuestionFlow(btn.dataset.questionId);
+      });
+    });
+
+    inlineQuestionButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.textContent.trim();
+        openAiModal();
+        const key = resolveQuestionKey(q);
+        if (key) {
+          runQuestionFlow(key);
+        } else {
+          runAdHocFlow(q);
+        }
+      });
+    });
+
+    inlineAiOpenButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openAiModal();
+        if (aiInput) aiInput.focus();
+      });
+    });
+
+    [...bottomCtaMainButtons, ...bottomCtaChips].forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.question || btn.textContent.trim();
+        openAiModal();
+        const key = resolveQuestionKey(q);
+        if (key) {
+          runQuestionFlow(key);
+        } else {
+          runAdHocFlow(q);
+        }
+      });
+    });
+
+    // Tooltip text rotation
+    const tooltipTexts = [
+      'AI가 상품 분석을 완료했어요',
+      'AI에게 무엇이든 물어보세요!',
+      '부모님 모시고 가기 좋은 상품인가요?',
+      '식사로는 어떤 메뉴가 나오나요?'
+    ];
+    let tooltipIndex = 0;
+    const tooltipBox = document.querySelector('.ai-tooltip-box');
+
+    // 텍스트를 span으로 감싸기
+    const textSpan = document.createElement('span');
+    textSpan.className = 'ai-tooltip-text';
+    textSpan.textContent = tooltipBox.textContent.trim();
+    tooltipBox.textContent = '';
+    tooltipBox.appendChild(textSpan);
+    tooltipBox.style.width = tooltipBox.offsetWidth + 'px';
+
+    // 텍스트 너비 측정 (박스와 동일한 스타일 직접 적용)
+    function measureWidth(text) {
+      const temp = document.createElement('div');
+      temp.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;' +
+        'background:#694BFF;font-size:12px;font-weight:600;line-height:16px;' +
+        'letter-spacing:-0.2px;padding:11px 17px;border-radius:100px;' +
+        'white-space:nowrap;font-family:inherit;';
+      temp.textContent = text;
+      document.body.appendChild(temp);
+      const w = temp.offsetWidth;
+      document.body.removeChild(temp);
+      return w;
+    }
+
+    setInterval(() => {
+      tooltipIndex = (tooltipIndex + 1) % tooltipTexts.length;
+      const nextText = tooltipTexts[tooltipIndex];
+      const nextWidth = measureWidth(nextText);
+
+      // 텍스트 위로 슬라이드 아웃 + 박스 너비 동시 전환
+      textSpan.style.transition = 'transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1)';
+      textSpan.style.transform = 'translateY(-10px)';
+      textSpan.style.opacity = '0';
+      tooltipBox.style.width = nextWidth + 'px';
+
+      setTimeout(() => {
+        // 새 텍스트를 아래에 배치 후 슬라이드 인
+        textSpan.style.transition = 'none';
+        textSpan.textContent = nextText;
+        textSpan.style.transform = 'translateY(10px)';
+        textSpan.style.opacity = '0';
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            textSpan.style.transition = 'transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1)';
+            textSpan.style.transform = 'translateY(0)';
+            textSpan.style.opacity = '1';
+          });
+        });
+      }, 130);
+    }, 2000);
+  </script>
+
+</body>
+</html>
